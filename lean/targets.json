@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-213517-320E-KurkovA003319DoubleArrayConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ count the indecomposable permutations of $\\{1,\\ldots,n\\}$. Let $U$ and $V$ be the arrays defined below. Prove Kurkov’s conjecture that $a(0)=a(1)=1$ and that for every $n\\ge 2$,\n\n$$a(n)=U(n-2,0)=V(n-2,0).$$",
+          "title": "Kurkov’s double-array conjecture for indecomposable permutations",
+          "value": "The conjecture identifies the leftmost columns of two independently defined arrays with the count of permutations having no proper nonempty invariant initial segment."
+        },
+        "zh": {
+          "statement": "记 $a(n)$ 为 $\\{1,\\ldots,n\\}$ 上的不可分解置换数。设 $U$ 和 $V$ 为下文定义的两个数组。证明库尔科夫的猜想：$a(0)=a(1)=1$，且对每个 $n\\ge 2$，都有\n\n$$a(n)=U(n-2,0)=V(n-2,0).$$",
+          "title": "库尔科夫关于不可分解置换的双数组猜想",
+          "value": "这个猜想把两个独立定义的数组的最左列都与不可分解置换的计数联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mikhail Kurkov"
+        ],
+        "locator": "OEIS A003319, FORMULA, conjecture dated April 26, 2024",
+        "path": "README.md",
+        "prior_credit": "Mikhail Kurkov posed the two-array conjecture. The recurrences come from OEIS A370380 and A370381. The same A003319 FORMULA section credits Bowen (1976) for a scalar recurrence for the permutation count.",
+        "revision": "afb557848710eea2417df11b75e2b11cb9a54a1b",
+        "sha256": "ea58337bb6c81ddcc8f24d3978d249cbd4d1fe7c781e275544dd315ba4cfbdd7"
+      },
+      "state": "preparing",
+      "target_digest": "2f63bd4f5c35a885de7e0f87873d6031e79f0487375e99a17126f5a224ff6d12"
+    }
+  }
 }
