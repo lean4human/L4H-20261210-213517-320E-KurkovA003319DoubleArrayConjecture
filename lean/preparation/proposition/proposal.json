@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(n)$ count the indecomposable permutations of $\\{1,\\ldots,n\\}$.",
+      "id": "permutation-count",
+      "lean_fragment": "  let c (n : ℕ) : ℕ := by\n    letI : Finite (IndecomposablePerm n) :=\n      Finite.of_injective Subtype.val Subtype.val_injective\n    exact @Fintype.card (IndecomposablePerm n) (Fintype.ofFinite _)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A permutation is indecomposable if it sends no initial segment $\\{1,\\ldots,k\\}$ with $0<k<n$ to itself as a set.",
+      "id": "indecomposability",
+      "lean_fragment": "  IndecomposablePerm (n : ℕ) : Type :=\n    {p : Equiv.Perm (Fin n) //\n      ∀ k : ℕ, 0 < k → k < n →\n        ¬ (∀ i : Fin n, (p i).val < k ↔ i.val < k)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove Kurkov’s conjecture that $a(0)=a(1)=1$",
+      "id": "count-initial-values",
+      "lean_fragment": "  c 0 = 1 ∧ c 1 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that for every $n\\ge 2$,\n\n$$a(n)=U(n-2,0)=V(n-2,0).$$",
+      "id": "array-border-equalities",
+      "lean_fragment": "    ∀ n : ℕ, 2 ≤ n → c n = U (n - 2) 0 ∧ c n = V (n - 2) 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For all nonnegative integers $m,k$, the entries of OEIS arrays A370380 and A370381 are given by the recurrences for $U$ and $V$, respectively.\n\n$$\\begin{aligned}\nU(0,k)&=V(0,k)=1,",
+      "id": "array-initial-rows",
+      "lean_fragment": "  U : ℕ → ℕ → ℕ\n    | 0, _ => 1\n    | m + 1, k => (k + 2) * U m (k + 1) + ∑ j ∈ Finset.range (k + 1), U m j\n  V : ℕ → ℕ → ℕ\n    | 0, _ => 1\n    | m + 1, k => ∑ j ∈ Finset.range (k + 2), (k + 2).choose (j + 1) * V m j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "U(m+1,k)&=(k+2)U(m,k+1)+\\sum_{j=0}^{k}U(m,j),",
+      "id": "first-array-recurrence",
+      "lean_fragment": "    | m + 1, k => (k + 2) * U m (k + 1) + ∑ j ∈ Finset.range (k + 1), U m j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "V(m+1,k)&=\\sum_{j=0}^{k+1}\\binom{k+2}{j+1}V(m,j).",
+      "id": "second-array-recurrence",
+      "lean_fragment": "    | m + 1, k => ∑ j ∈ Finset.range (k + 2), (k + 2).choose (j + 1) * V m j",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-afb557848710eea2417df11b75e2b11cb9a54a1b",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement counts permutations with no proper nonempty invariant initial segment. It gives both initial counts and requires agreement with the first column of each array at the row two less than the permutation size, for every size at least two.",
+      "credit": "Mikhail Kurkov posed the conjecture in OEIS entry A003319 on April 26, 2024. The linked OEIS entries A370380 and A370381 specify the arrays. A003319 credits E. W. Bowen for an earlier scalar recurrence for the count. Trureturing’s Blueprint theorem 1.5 records the team’s proof of Kurkov’s complete conjecture.",
+      "motivation": "The conjecture connects a combinatorial count with the first columns of two arrays defined by independent rules. The same count is thereby accessible from either set of array entries.",
+      "statement": "Let $a(n)$ count the indecomposable permutations of $\\{1,\\ldots,n\\}$. Let $U$ and $V$ be the arrays defined below. Prove Kurkov’s conjecture that $a(0)=a(1)=1$ and that for every $n\\ge 2$,\n\n$$a(n)=U(n-2,0)=V(n-2,0).$$",
+      "title": "Kurkov’s double-array conjecture for indecomposable permutations"
+    },
+    "zh": {
+      "contribution": "形式命题直接计数没有非空真不变前缀的置换，明确空集和单元素集各有一个这样的置换，并要求从大小二开始，每个计数都等于两个数组各自最左列中行号比置换大小少二的条目。",
+      "credit": "米哈伊尔·库尔科夫于 2024 年 4 月 26 日在 OEIS 条目 A003319 中提出猜想。该条目链接至给出两个数组定义的 A370380 和 A370381，并把较早的单序列计数递推归功于 E. W. Bowen。Trureturing 的 Blueprint 定理 1.5 记载了团队对原猜想的完整证明。",
+      "motivation": "两个数组各自通过递推定义。这个猜想把它们的最左列都与同一种置换的计数联系起来，从而给出两种由数组求得该计数的方式。",
+      "statement": "记 $a(n)$ 为 $\\{1,\\ldots,n\\}$ 上的不可分解置换数。设 $U$ 和 $V$ 为下文定义的两个数组。证明库尔科夫的猜想：$a(0)=a(1)=1$，且对每个 $n\\ge 2$，都有\n\n$$a(n)=U(n-2,0)=V(n-2,0).$$",
+      "title": "库尔科夫关于不可分解置换的双数组猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-213517-320E-KurkovA003319DoubleArrayConjecture",
+  "review_scope": {
+    "boundary_cases": "The finite sets at sizes zero and one have unique permutations and no proper nonempty prefix. At size two the two arrays are evaluated on their initial rows.",
+    "correspondence": {
+      "conclusion": "The two initial counts equal one and, at every size at least two, the count equals the first entry of row two less than the size in both arrays.",
+      "correspondence": "Incrementing each zero-based index produces the source labels. The natural finite ranges match the inclusive bounds of the OEIS sums. The pair of equalities to the count is equivalent to the displayed equality chain.",
+      "definitions": "A003319 supplies the setwise prefix restriction. Its links to A370380 and A370381 give the independently initialized array recurrences.",
+      "hypotheses": "The sizes and array indices are natural numbers. The equality at shifted rows applies to all sizes at least two, and the prefix test uses positive lengths strictly less than the size.",
+      "reviewer": "site-review-x91dvWv6H-EbRKdiF0cwyv_aPq7L4DetfeZb05csLe8",
+      "scope": "The frozen proposition asserts the entire result conjectured by Kurkov, including both array borders and both specified initial values. The later Blueprint theorem is credited as its solution.",
+      "source_statement": "The signed OEIS A003319 formula dated April 26, 2024 asks for the two initial values and the full shifted double-array equality."
+    },
+    "dependencies": "The frozen target imports Mathlib finite permutations, finite sums and natural binomial coefficients. The primary source definitions come from OEIS; the fixed Trureturing proof is a separate solution reference.",
+    "domains": "The objects are permutations of a finite initial segment. The size, the prefix length, the row and column, the counts and the weighted array entries are natural numbers.",
+    "nonvacuity": "There is an actual finite counting problem at every natural size. For size two the transposition is indecomposable, and both comparisons use array entries fixed by the initial rows.",
+    "preparer": "site-publication-afb557848710eea2417df11b75e2b11cb9a54a1b",
+    "reviewer": "site-review-x91dvWv6H-EbRKdiF0cwyv_aPq7L4DetfeZb05csLe8",
+    "source_sha256": "ea58337bb6c81ddcc8f24d3978d249cbd4d1fe7c781e275544dd315ba4cfbdd7",
+    "target_digest": "2f63bd4f5c35a885de7e0f87873d6031e79f0487375e99a17126f5a224ff6d12"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mikhail Kurkov"
+    ],
+    "locator": "OEIS A003319, FORMULA, conjecture dated April 26, 2024",
+    "path": "README.md",
+    "prior_credit": "Mikhail Kurkov posed the two-array conjecture. The recurrences come from OEIS A370380 and A370381. The same A003319 FORMULA section credits Bowen (1976) for a scalar recurrence for the permutation count.",
+    "revision": "afb557848710eea2417df11b75e2b11cb9a54a1b",
+    "sha256": "ea58337bb6c81ddcc8f24d3978d249cbd4d1fe7c781e275544dd315ba4cfbdd7"
+  },
+  "source_digest": "ea58337bb6c81ddcc8f24d3978d249cbd4d1fe7c781e275544dd315ba4cfbdd7",
+  "sources": {
+    "README.md": {
+      "sha256": "ea58337bb6c81ddcc8f24d3978d249cbd4d1fe7c781e275544dd315ba4cfbdd7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Pi\nimport Mathlib.Data.Fintype.Perm\nimport Mathlib.Data.Nat.Choose.Sum\n\ndef wishpool_target_prop : Prop :=\n  let c (n : ℕ) : ℕ := by\n    letI : Finite (IndecomposablePerm n) :=\n      Finite.of_injective Subtype.val Subtype.val_injective\n    exact @Fintype.card (IndecomposablePerm n) (Fintype.ofFinite _)\n  c 0 = 1 ∧ c 1 = 1 ∧\n    ∀ n : ℕ, 2 ≤ n → c n = U (n - 2) 0 ∧ c n = V (n - 2) 0\nwhere\n  IndecomposablePerm (n : ℕ) : Type :=\n    {p : Equiv.Perm (Fin n) //\n      ∀ k : ℕ, 0 < k → k < n →\n        ¬ (∀ i : Fin n, (p i).val < k ↔ i.val < k)}\n  U : ℕ → ℕ → ℕ\n    | 0, _ => 1\n    | m + 1, k => (k + 2) * U m (k + 1) + ∑ j ∈ Finset.range (k + 1), U m j\n  V : ℕ → ℕ → ℕ\n    | 0, _ => 1\n    | m + 1, k => ∑ j ∈ Finset.range (k + 2), (k + 2).choose (j + 1) * V m j\n",
+    "state": "preparing",
+    "target_digest": "2f63bd4f5c35a885de7e0f87873d6031e79f0487375e99a17126f5a224ff6d12"
+  },
+  "target_id": "proposition"
+}
