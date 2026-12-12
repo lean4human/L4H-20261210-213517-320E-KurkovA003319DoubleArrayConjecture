@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At size zero the underlying set is empty, and at size one it is a singleton.",
+      "clause": "permutation-count",
+      "conclusion": "The finite cardinality counts the same objects as the source after increasing each index label by one.",
+      "definitions": "The local count is the finite cardinality of the explicitly named subtype of permutations satisfying the prefix condition.",
+      "dependencies": "The finite type is obtained through the subtype projection into the Mathlib permutation type and counted using the resulting finite instance.",
+      "hypotheses": "The ambient permutations form a finite type at each natural size. The explicitly typed subtype projection is injective and supplies finiteness of the restricted type.",
+      "nonvacuity": "The permutation types at sizes zero and one each have a unique element and the prefix restrictions admit it.",
+      "quantifiers": "For every natural size, the local counting function returns a natural cardinality.",
+      "scope_and_credit": "The sequence description in OEIS A003319 supplies this combinatorial meaning for the count in Kurkov’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lengths zero and the full size are excluded, so the predicate imposes no prefix test at sizes zero or one.",
+      "clause": "indecomposability",
+      "conclusion": "The moved subtype definition excludes a setwise invariant initial segment at each admissible length. If the permutation maps the segment onto itself, bijectivity gives membership equivalence before and after applying the permutation.",
+      "definitions": "The equivalence of membership before and after the permutation expresses setwise invariance because the permutation is bijective.",
+      "dependencies": "The condition uses the Mathlib permutation type and the zero-based natural values of its finite indices.",
+      "hypotheses": "The positive, strictly smaller length ensures that the initial segment is proper and nonempty.",
+      "nonvacuity": "The restriction has content at size two. The transposition qualifies, while the identity preserves the one-element prefix.",
+      "quantifiers": "The subtype condition ranges over every natural prefix length strictly between zero and the size, with membership tested at each index.",
+      "scope_and_credit": "The sequence description in A003319 defines connected permutations by this restriction, using the alternative name indecomposable permutations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty permutation and the singleton identity are the only permutations at their respective sizes and have no proper nonempty prefix.",
+      "clause": "count-initial-values",
+      "conclusion": "The count at zero and the count at one each equal one as separate conjuncts.",
+      "definitions": "Both conjuncts use the cardinality of the same indecomposable-permutation subtype as the general equality.",
+      "dependencies": "Their meaning depends on the finite permutation count and the prefix predicate, without reference to either array.",
+      "hypotheses": "These two equalities are unconditional. The lower bound for the shifted index belongs to the subsequent universal conjunct.",
+      "nonvacuity": "The two conjuncts impose actual values of a finite cardinality, independently of whether the shifted equalities are considered.",
+      "quantifiers": "The first two conjuncts assert the values at the two specified sizes.",
+      "scope_and_credit": "Kurkov’s signed formula expressly assigns one to both initial counts. This includes the current empty permutation convention at size zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first included size is two, which refers to the zeroth row in both arrays. Sizes zero and one have their own conjuncts.",
+      "clause": "array-border-equalities",
+      "conclusion": "Equality is transitive, so equating the count to each array entry is equivalent to the source’s chain of equalities.",
+      "definitions": "The common count is the actual cardinality, and each array entry lies in column zero of the row two less than the size.",
+      "dependencies": "The obligations use both independently defined source recurrences and the finite cardinality definition.",
+      "hypotheses": "The natural size bound is equivalent to the source’s strictly greater than one condition and ensures a valid shifted index.",
+      "nonvacuity": "There are arbitrarily large natural sizes satisfying the bound. Size two already requires both array comparisons.",
+      "quantifiers": "The conclusion binds every natural size and imposes both equalities at each size at least two.",
+      "scope_and_credit": "Kurkov posed both equalities in a single dated conjecture. Theorem 1.5 of the fixed Blueprint records a positive proof of the two equalities and the two initial values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first shifted size the column-zero entries therefore both equal one.",
+      "clause": "array-initial-rows",
+      "conclusion": "Both arrays return one on their entire zeroth row, exactly as the two OEIS link descriptions specify.",
+      "definitions": "The first and second natural-valued arrays correspond respectively to A370380 and A370381.",
+      "dependencies": "Row zero supplies the base case for each recursion on the natural row index.",
+      "hypotheses": "There is no extra column condition. Both branches use a wildcard for the column in row zero.",
+      "nonvacuity": "These equations specify an infinite row for each array, including an actual base value at every column.",
+      "quantifiers": "Both zeroth-row equations hold for every natural column, including column zero.",
+      "scope_and_credit": "The initial rows are given in the descriptions of the A370380 and A370381 links in the signed A003319 formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At column zero the sum contains precisely the column-zero term and the additional term uses column one with coefficient two.",
+      "clause": "first-array-recurrence",
+      "conclusion": "The finite range with size one more than the column gives the inclusive upper endpoint in the OEIS sum.",
+      "definitions": "The term at the next column is multiplied by the column plus two, and the partial sum uses every column through the current one.",
+      "dependencies": "The recurrence uses natural arithmetic and finite sums of entries from the previous row of the first array.",
+      "hypotheses": "The row on the left is a successor, so all right-hand terms refer to its preceding nonnegative row.",
+      "nonvacuity": "The rule applies already to row one and uses entries from the defined zeroth row.",
+      "quantifiers": "Every natural previous row and every natural column have a successor-row recurrence.",
+      "scope_and_credit": "The recurrence is specified by the A370380 link in the signed A003319 formula, with the positive row written as a successor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At column zero the previous-row columns are zero and one, with binomial coefficients two and one respectively.",
+      "clause": "second-array-recurrence",
+      "conclusion": "The finite range with size two more than the column includes the last summand at one more than the column, and Nat.choose supplies the stated weights.",
+      "definitions": "Each previous-row entry is weighted by the binomial coefficient with upper argument two more than the column and lower argument one more than the summation index.",
+      "dependencies": "The recurrence uses finite sums and natural binomial coefficients from Mathlib on entries of the previous row of the second array.",
+      "hypotheses": "The row on the left is a successor and the summation index stays between zero and one more than the column.",
+      "nonvacuity": "The rule applies already to row one, where the zeroth row gives a defined value to every summand.",
+      "quantifiers": "Every natural previous row and every natural column have a successor-row recurrence.",
+      "scope_and_credit": "The recurrence is specified by the A370381 link in the signed A003319 formula, with the positive row written as a successor.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "aad4937ed7932e8ccdaa8e89dff7225c3c39b6782d9019b63eec0e4615ab6be6",
+  "repository": "lean4human/L4H-20261210-213517-320E-KurkovA003319DoubleArrayConjecture",
+  "reviewer_operation": "site-review-HwOvCwneIl_wyf_JduLQv-jASE7aH04w9vuUzJk19RY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The conjecture signed by Mikhail Kurkov in the formula section of OEIS A003319 specifies both initial counts and the shifted equality with the leftmost columns of both arrays at every size greater than one. The sequence description defines the permutation class, and the two links in the signed formula give the constant initial rows and the two successor recurrences. The frozen manuscript states all these obligations. The Lean subtype uses exactly the same prefix restriction after relabeling, the finite cardinality uses the explicitly typed subtype projection, and the separate initial conjuncts and universal pair of equalities account for the whole claim. The fixed Blueprint credits Kurkov for proposing it and records Trureturing’s proof.",
+  "source_digest": "391d7ce7cc35d57b60d4a53807475a2dbb37626bcc8853549ec5f5e7171ad79b",
+  "target_id": "proposition"
+}
