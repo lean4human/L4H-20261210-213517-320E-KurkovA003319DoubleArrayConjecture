@@ -24,6 +24,30 @@
           "value": "这个猜想把两个独立定义的数组的最左列都与不可分解置换的计数联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The finite sets at sizes zero and one have unique permutations and no proper nonempty prefix. At size two the two arrays are evaluated on their initial rows.",
+        "correspondence": {
+          "conclusion": "The two initial counts equal one and, at every size at least two, the count equals the first entry of row two less than the size in both arrays.",
+          "correspondence": "Adding one to each finite index gives the labels in the sequence definition. The two finite ranges have the same inclusive endpoints as the respective OEIS sums. The pair of equalities to the actual count is equivalent to the signed chain of equalities.",
+          "definitions": "A003319 supplies the setwise prefix restriction. Its links to A370380 and A370381 give the independently initialized array recurrences.",
+          "hypotheses": "The sizes and array indices are natural numbers. The equality at shifted rows applies to all sizes at least two, and the prefix test uses positive lengths strictly less than the size.",
+          "reviewer": "site-review-HwOvCwneIl_wyf_JduLQv-jASE7aH04w9vuUzJk19RY",
+          "scope": "The signed OEIS conjecture covers both initial counts and both left-column identities together. The same statement appears as Theorem 1.5 of the fixed Blueprint, where Trureturing records its proof.",
+          "source_statement": "The signed OEIS A003319 formula dated April 26, 2024 asks for the two initial values and the full shifted double-array equality."
+        },
+        "dependencies": "The frozen target imports Mathlib finite permutations, finite sums and natural binomial coefficients. The primary source definitions come from OEIS; the fixed Trureturing proof is a separate solution reference.",
+        "domains": "The objects are permutations of a finite initial segment. The size, the prefix length, the row and column, the counts and the weighted array entries are natural numbers.",
+        "evidence": {
+          "audit_sha256": "87e383b289411da704923aed2033b7091bc72a8ca42c9f08a6a7ce7b1fb4cce5",
+          "owner_pull_request": 2,
+          "proposal_sha256": "aad4937ed7932e8ccdaa8e89dff7225c3c39b6782d9019b63eec0e4615ab6be6"
+        },
+        "nonvacuity": "There is an actual finite counting problem at every natural size. For size two the transposition is indecomposable, and both comparisons use array entries fixed by the initial rows.",
+        "preparer": "site-publication-d0dd6614e24b4c83c8374a90616750c7861d1436",
+        "reviewer": "site-review-HwOvCwneIl_wyf_JduLQv-jASE7aH04w9vuUzJk19RY",
+        "source_sha256": "391d7ce7cc35d57b60d4a53807475a2dbb37626bcc8853549ec5f5e7171ad79b",
+        "target_digest": "1209cb92196c6abce34157d85b47ea610ebb298aba16e3dd437cf43b9afd5c67"
+      },
       "source": {
         "authors": [
           "Mikhail Kurkov"
@@ -34,7 +58,7 @@
         "revision": "d0dd6614e24b4c83c8374a90616750c7861d1436",
         "sha256": "391d7ce7cc35d57b60d4a53807475a2dbb37626bcc8853549ec5f5e7171ad79b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1209cb92196c6abce34157d85b47ea610ebb298aba16e3dd437cf43b9afd5c67"
     }
   }
