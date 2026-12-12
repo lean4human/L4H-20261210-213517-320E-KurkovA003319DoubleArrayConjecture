@@ -20,6 +20,22 @@ U(m+1,k)&=(k+2)U(m,k+1)+\sum_{j=0}^{k}U(m,j),\\
 V(m+1,k)&=\sum_{j=0}^{k+1}\binom{k+2}{j+1}V(m,j).
 \end{aligned}$$
 
+## Source attribution
+
+Authors: Mikhail Kurkov
+
+Location: OEIS A003319, FORMULA, conjecture dated April 26, 2024
+
+Mikhail Kurkov posed the two-array conjecture. The recurrences come from OEIS A370380 and A370381. The same A003319 FORMULA section credits Bowen (1976) for a scalar recurrence for the permutation count.
+
+Previous manuscript commit: `afb557848710eea2417df11b75e2b11cb9a54a1b`
+
+## 中文题面
+
+记 $a(n)$ 为 $\{1,\ldots,n\}$ 上的不可分解置换数。设 $U$ 和 $V$ 为下文定义的两个数组。证明库尔科夫的猜想：$a(0)=a(1)=1$，且对每个 $n\ge 2$，都有
+
+$$a(n)=U(n-2,0)=V(n-2,0).$$
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
