@@ -31,11 +31,11 @@
         "locator": "OEIS A003319, FORMULA, conjecture dated April 26, 2024",
         "path": "README.md",
         "prior_credit": "Mikhail Kurkov posed the two-array conjecture. The recurrences come from OEIS A370380 and A370381. The same A003319 FORMULA section credits Bowen (1976) for a scalar recurrence for the permutation count.",
-        "revision": "afb557848710eea2417df11b75e2b11cb9a54a1b",
-        "sha256": "ea58337bb6c81ddcc8f24d3978d249cbd4d1fe7c781e275544dd315ba4cfbdd7"
+        "revision": "d0dd6614e24b4c83c8374a90616750c7861d1436",
+        "sha256": "391d7ce7cc35d57b60d4a53807475a2dbb37626bcc8853549ec5f5e7171ad79b"
       },
       "state": "preparing",
-      "target_digest": "2f63bd4f5c35a885de7e0f87873d6031e79f0487375e99a17126f5a224ff6d12"
+      "target_digest": "1209cb92196c6abce34157d85b47ea610ebb298aba16e3dd437cf43b9afd5c67"
     }
   }
 }
